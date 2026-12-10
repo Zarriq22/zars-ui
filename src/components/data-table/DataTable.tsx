@@ -158,7 +158,7 @@ export function TableSkeleton({
 
 /* ---------- DataTable ---------- */
 
-export function DataGrid<T>({
+export function DataTable<T>({
   columns,
   data,
   rowKey,
