@@ -22,7 +22,8 @@
   "scripts": {
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
     "build": "npm run clean && tsc -p tsconfig.build.json && node scripts/build-css.mjs",
-    "new": "node scripts/new-component.mjs"
+    "new": "node scripts/new-component.mjs",
+    "prepare": "npm run build"
   },
   "keywords": ["react", "ui", "components", "data-grid"],
   "author": "",
