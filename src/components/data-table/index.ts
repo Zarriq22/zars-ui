@@ -1,2 +1,2 @@
-export { DataGrid } from './DataGrid.js'
-export type { DataTableProps, DataTableColumn } from './DataGrid.js'
+export { DataGrid } from './DataTable.js'
+export type { DataTableProps, DataTableColumn } from './DataTable.js'
