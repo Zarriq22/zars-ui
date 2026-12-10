@@ -126,6 +126,7 @@
 }
 .btn-column-chooser {
   position: relative;
-  padding-left: 0.250rem;
-  padding-right: 0.250rem;
+  padding: 0.250rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
 }
