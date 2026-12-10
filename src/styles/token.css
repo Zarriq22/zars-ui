@@ -1,6 +1,19 @@
 @import "tailwindcss";
 @source "./";
 
+@theme {
+  --color-zars-50:  #eff6ff;
+  --color-zars-100: #dbeafe;
+  --color-zars-200: #bfdbfe;
+  --color-zars-300: #93c5fd;
+  --color-zars-400: #60a5fa;
+  --color-zars-500: #1f6feb;
+  --color-zars-600: #1a5fd0;
+  --color-zars-700: #1650b0;
+  --color-zars-800: #123f8a;
+  --color-zars-900: #0e2f66;
+}
+
 :root {
   --ui-accent: #d30000;
   --ui-text: #111827;
@@ -13,21 +26,21 @@
 }
 
 /* Data Grid */
-.nayaga-table {
+.data-table {
   width: 100%;
   font-size: 11px;
 }
-.nayaga-table th {
+.data-table th {
   /* text-align: left; */
   padding: 0.35rem 0.5rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.025em;
 }
-.nayaga-table tbody tr {
+.data-table tbody tr {
   border-top: 1px solid var(--color-slate-100);
 }
-.nayaga-table tbody td {
+.data-table tbody td {
   padding: 0.35rem 0.5rem;
 }
 .table-card {
@@ -50,7 +63,7 @@
   z-index: 10;
   background-color: var(--color-slate-100);
 }
-.data-table-btn-prev-next {
+.btn-prev-next {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -69,26 +82,26 @@
     background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
     border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
-.data-table-btn-prev-next:hover:not(:disabled) {
+.btn-prev-next:hover:not(:disabled) {
   background-color: var(--color-slate-100, #f1f5f9);
   border-color: var(--color-slate-300, #cbd5e1);
   color: var(--color-slate-900, #0f172a);
 }
-.data-table-btn-prev-next:focus-visible {
+.btn-prev-next:focus-visible {
   outline: 2px solid var(--color-blue-500, #3b82f6);
   outline-offset: 2px;
 }
-.data-table-btn-prev-next:disabled {
+.btn-prev-next:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 /* Dukungan Dark Mode */
-.dark .data-table-btn-prev-next {
+.dark .btn-prev-next {
   border-color: var(--color-slate-700, #334155);
   background-color: var(--color-slate-800, #1e293b);
   color: var(--color-slate-200, #e2e8f0);
 }
-.dark .data-table-btn-prev-next:hover:not(:disabled) {
+.dark .btn-prev-next:hover:not(:disabled) {
   background-color: var(--color-slate-700, #334155);
   border-color: var(--color-slate-600, #475569);
   color: #ffffff;

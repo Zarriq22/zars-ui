@@ -542,7 +542,7 @@ export function DataTable<T>({
                 }
                 placeholder={searchPlaceholder}
                 aria-label="Cari di semua kolom"
-                className="nayaga-input-sm pr-6"
+                className="zars-input-sm pr-6"
               />
 
               {query && (
@@ -598,12 +598,12 @@ export function DataTable<T>({
         style={{ maxHeight }}
       >
         {refreshing && (
-          <div className="absolute inset-x-0 top-0 z-20 h-0.5 bg-nayaga-500 animate-pulse" />
+          <div className="absolute inset-x-0 top-0 z-20 h-0.5 bg-zars-500 animate-pulse" />
         )}
 
         <div className="table-scroll scrollbar-thin">
           <table
-            className="nayaga-table"
+            className="data-table"
             aria-busy={loading}
           >
             <thead className="sticky-thead">
@@ -617,7 +617,7 @@ export function DataTable<T>({
                       {selection === "multiple" && (
                         <input
                           type="checkbox"
-                          className="size-3.5 accent-nayaga-500"
+                          className="size-3.5 accent-zars-500"
                           checked={allSelected}
                           ref={(el) => {
                             if (el) {
@@ -666,7 +666,7 @@ export function DataTable<T>({
                         ]}
                         ${
                           sortable
-                            ? "cursor-pointer select-none hover:bg-nayaga-300"
+                            ? "cursor-pointer select-none hover:bg-zars-300"
                             : ""
                         }
                       `}
@@ -812,7 +812,7 @@ export function DataTable<T>({
                         : undefined
                     }
                     className={`
-                      hover:bg-nayaga-100
+                      hover:bg-zars-100
                       ${
                         onRowClick
                           ? "cursor-pointer"
@@ -898,7 +898,7 @@ export function DataTable<T>({
 
               <div className="flex items-center gap-1">
                 <button
-                  className="nayaga-btn-ghost"
+                  className="btn-prev-next"
                   disabled={safePage <= 1}
                   onClick={() =>
                     setPage(safePage - 1)
@@ -912,7 +912,7 @@ export function DataTable<T>({
                 </span>
 
                 <button
-                  className="nayaga-btn-ghost"
+                  className="btn-prev-next"
                   disabled={
                     safePage >= totalPages
                   }
