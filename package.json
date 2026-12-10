@@ -51,6 +51,7 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
+    "exceljs": "^4.4.0",
     "lucide-react": "^1.89.0"
   }
 }
