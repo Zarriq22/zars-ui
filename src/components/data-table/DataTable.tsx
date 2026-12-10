@@ -1,8 +1,8 @@
 "use client";
 
 import {
-  Columns3,
-  FileSpreadsheet,
+  ArrowDownToLine,
+  Book,
   FileX2,
   SearchIcon,
 } from "lucide-react";
@@ -146,9 +146,6 @@ const alignCls = {
   center: "text-center",
   right: "text-right",
 } as const;
-
-const toolBtnCls =
-  "inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-1 text-[11px] text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50";
 
 const DEFAULT_SUMMARY_LABEL: Record<SummaryType, string> = {
   sum: "Total",
@@ -885,7 +882,7 @@ export function DataTable<T>({
         )}
 
         {hasToolbar && (
-          <div className="flex items-center justify-end gap-2">
+          <div className="flex items-center justify-end gap-2 mb-2">
             {toolbarItems?.map((btn, i) => (
               <button
                 key={`${btn.text}-${i}`}
@@ -901,11 +898,11 @@ export function DataTable<T>({
             {exportExcel && (
               <button
                 type="button"
-                className={toolBtnCls}
+                className={'btn-export-excel'}
                 onClick={handleExport}
                 disabled={exporting || sorted.length === 0}
               >
-                <FileSpreadsheet size={14} />
+                <ArrowDownToLine size={14} />
                 {exporting ? "Mengekspor..." : "Export Excel"}
               </button>
             )}
@@ -914,13 +911,13 @@ export function DataTable<T>({
               <div ref={chooserRef} className="relative">
                 <button
                   type="button"
-                  className={`${toolBtnCls} relative px-1.5`}
+                  className={`btn-column-chooser`}
                   onClick={() => setChooserOpen((o) => !o)}
                   aria-label="Atur kolom"
                   aria-expanded={chooserOpen}
                   title="Tampilkan atau sembunyikan kolom"
                 >
-                  <Columns3 size={14} />
+                  <Book size={14} />
 
                   {hiddenCols.size > 0 && (
                     <span className="absolute -right-1 -top-1 flex size-3.5 items-center justify-center rounded-full bg-zars-500 text-[9px] leading-none text-white">
