@@ -1,4 +1,3 @@
-import './datagrid.css'
 import { useState } from 'react'
 import {
   flexRender,

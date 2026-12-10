@@ -1,0 +1,39 @@
+:root {
+  --ui-accent: #d30000;
+  --ui-text: #111827;
+  --ui-surface: #ffffff;
+  --ui-surface-muted: #f9fafb;
+  --ui-border: #e5e7eb;
+  --ui-radius: 6px;
+  --ui-space: 8px;
+  --ui-font: system-ui, sans-serif;
+}
+
+/* Data Grid */
+.ui-grid {
+  font-family: var(--ui-font);
+  color: var(--ui-text);
+}
+.ui-grid__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.ui-grid__table th,
+.ui-grid__table td {
+  border-bottom: 1px solid var(--ui-border);
+  padding: var(--ui-space) calc(var(--ui-space) * 1.5);
+  text-align: left;
+}
+.ui-grid__table th {
+  background: var(--ui-surface-muted);
+  user-select: none;
+}
+.ui-grid__table th.is-sortable {
+  cursor: pointer;
+}
+.ui-grid__pager {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: var(--ui-space);
+}

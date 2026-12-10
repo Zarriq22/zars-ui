@@ -1,7 +1,7 @@
 {
-  "name": "@zars/data-grid",
+  "name": "@zars/ui",
   "version": "0.1.0",
-  "description": "Data grid React berbasis TanStack Table",
+  "description": "Komponen UI React",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -11,14 +11,20 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./*": {
+      "types": "./dist/components/*/index.d.ts",
+      "default": "./dist/components/*/index.js"
+    }
   },
   "files": ["dist"],
   "sideEffects": ["**/*.css"],
   "scripts": {
-    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && node -e \"require('fs').cpSync('src/grid/datagrid.css','dist/styles.css')\""
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json && node scripts/build-css.mjs",
+    "new": "node scripts/new-component.mjs"
   },
-  "keywords": ["react", "data-grid", "table"],
+  "keywords": ["react", "ui", "components", "data-grid"],
   "author": "",
   "license": "UNLICENSED",
   "peerDependencies": {
