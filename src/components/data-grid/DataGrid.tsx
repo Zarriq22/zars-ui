@@ -10,7 +10,7 @@ export type HeaderButton = {
   onClick: () => void;
 };
 
-export type Column<T> = {
+export type DataGridColumn<T> = {
   key: string;
   header: ReactNode;
   cell?: (row: T, index: number) => ReactNode; // default: row[key]
@@ -36,7 +36,7 @@ export type Column<T> = {
 };
 
 export type DataTableProps<T> = {
-  columns: Column<T>[];
+  columns: DataGridColumn<T>[];
   data: T[] | null | undefined;
   rowKey: keyof T | ((row: T, index: number) => string | number);
 
