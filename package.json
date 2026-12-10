@@ -25,7 +25,7 @@
   ],
   "scripts": {
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
-    "build": "npm run clean && tsc -p tsconfig.build.json && node scripts/build-css.mjs",
+    "build": "npm run clean && tsup && node scripts/build-css.mjs",
     "new": "node scripts/new-component.mjs",
     "prepare": "npm run build"
   },
@@ -33,7 +33,7 @@
     "react",
     "ui",
     "components",
-    "data-grid"
+    "data-table"
   ],
   "author": "",
   "license": "UNLICENSED",
@@ -41,19 +41,16 @@
     "react": ">=17",
     "react-dom": ">=17"
   },
-  "dependencies": {
-    "@tanstack/react-table": "^8.21.3",
-    "lucide-react": "^1.89.0"
-  },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "postcss": "^8.5.34",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwindcss": "^4.3.5",
     "tsup": "^9.0.0",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "lucide-react": "^1.89.0"
   }
 }

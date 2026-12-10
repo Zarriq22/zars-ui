@@ -4,7 +4,7 @@ Kumpulan komponen UI untuk React. Bisa dipakai di proyek JavaScript maupun TypeS
 
 ## Komponen
 
-- [x] DataGrid (sorting + pagination)
+- [x] DataTable (sorting + pagination)
 - [ ] Button, Input, Select, Checkbox
 - [ ] Form
 - [ ] Calendar / DatePicker
@@ -40,10 +40,10 @@ Import CSS sekali saja di entry aplikasi (misal `main.tsx` atau `_app.tsx`):
 import '@zars/ui/styles.css'
 ```
 
-### DataGrid (TypeScript)
+### DataTable (TypeScript)
 
 ```tsx
-import { DataGrid, type ColumnDef } from '@zars/ui'
+import { DataTable, type ColumnDef } from '@zars/ui'
 
 type Row = { name: string; amount: number }
 
@@ -59,14 +59,14 @@ const columns: ColumnDef<Row>[] = [
 ]
 
 export default function App() {
-  return <DataGrid data={data} columns={columns} pageSize={10} />
+  return <DataTable data={data} columns={columns} pageSize={10} />
 }
 ```
 
-### DataGrid (JavaScript)
+### DataTable (JavaScript)
 
 ```jsx
-import { DataGrid } from '@zars/ui'
+import { DataTable } from '@zars/ui'
 
 const columns = [
   { accessorKey: 'name', header: 'Nama' },
@@ -74,11 +74,11 @@ const columns = [
 ]
 
 export default function App() {
-  return <DataGrid data={rows} columns={columns} />
+  return <DataTable data={rows} columns={columns} />
 }
 ```
 
-### Props DataGrid
+### Props DataTable
 
 | Prop       | Tipe           | Default | Keterangan                                   |
 | ---------- | -------------- | ------- | -------------------------------------------- |
@@ -104,7 +104,7 @@ const columns: ColumnDef<Row>[] = [
 Selain dari entry utama, tiap komponen punya pintu sendiri:
 
 ```ts
-import { DataGrid } from '@zars/ui/data-grid'
+import { DataTable } from '@zars/ui/data-table'
 ```
 
 ## Tema
@@ -132,7 +132,7 @@ Variable yang tersedia:
 | `--ui-space`         | Satuan jarak dasar        |
 | `--ui-font`          | Font                      |
 
-Semua class komponen berawalan `ui-` (misal `ui-grid`) supaya tidak bentrok dengan CSS aplikasi.
+Semua class komponen berawalan `ui-` (misal `ui-table`) supaya tidak bentrok dengan CSS aplikasi.
 
 ## Pengembangan
 
@@ -155,9 +155,9 @@ Struktur folder:
 src/
   styles/tokens.css        # CSS variables tema
   components/
-    data-grid/
-      DataGrid.tsx
-      data-grid.css
+    data-table/
+      DataTable.tsx
+      data-table.css
       index.ts
   index.ts                 # kumpulan export
 scripts/
