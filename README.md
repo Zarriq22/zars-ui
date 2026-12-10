@@ -157,7 +157,6 @@ src/
   components/
     data-table/
       DataTable.tsx
-      data-table.css
       index.ts
   index.ts                 # kumpulan export
 scripts/

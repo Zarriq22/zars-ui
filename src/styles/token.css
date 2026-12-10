@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source "./";
 
 :root {
   --ui-accent: #d30000;
