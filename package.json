@@ -17,15 +17,24 @@
       "default": "./dist/components/*/index.js"
     }
   },
-  "files": ["dist"],
-  "sideEffects": ["**/*.css"],
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "scripts": {
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
     "build": "npm run clean && tsc -p tsconfig.build.json && node scripts/build-css.mjs",
     "new": "node scripts/new-component.mjs",
     "prepare": "npm run build"
   },
-  "keywords": ["react", "ui", "components", "data-grid"],
+  "keywords": [
+    "react",
+    "ui",
+    "components",
+    "data-grid"
+  ],
   "author": "",
   "license": "UNLICENSED",
   "peerDependencies": {
@@ -36,10 +45,14 @@
     "@tanstack/react-table": "^8.21.3"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.34",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "tsup": "^9.0.0",
     "typescript": "^7.0.2"
   }
 }
