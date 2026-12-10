@@ -4,7 +4,6 @@ import {
   Columns3,
   FileSpreadsheet,
   FileX2,
-  GripVertical,
   SearchIcon,
 } from "lucide-react";
 import {
@@ -141,16 +140,6 @@ type Sort = {
   key: string;
   dir: "asc" | "desc";
 } | null;
-
-type DropSide = "before" | "after";
-
-type ColumnDrag = {
-  key: string; // kolom yang sedang di-drag
-  x: number; // posisi kursor (untuk ghost)
-  y: number;
-  over: { key: string; side: DropSide } | null; // target drop
-  line: { x: number; top: number; height: number } | null; // garis penanda
-};
 
 const alignCls = {
   left: "text-left",
@@ -394,9 +383,8 @@ export function DataTable<T>({
   const [hiddenCols, setHiddenCols] = useState<Set<string>>(
     () => new Set(defaultHiddenColumns ?? [])
   );
-  const [drag, setDrag] = useState<ColumnDrag | null>(null);
-  const thRefs = useRef(new Map<string, HTMLTableCellElement>());
-  const suppressClickRef = useRef(false);
+  const [dragKey, setDragKey] = useState<string | null>(null);
+  const [overKey, setOverKey] = useState<string | null>(null);
   const [chooserOpen, setChooserOpen] = useState(false);
   const chooserRef = useRef<HTMLDivElement>(null);
 
@@ -430,102 +418,19 @@ export function DataTable<T>({
     [orderedColumns, hiddenCols]
   );
 
-  // Pindahkan kolom `from` ke sebelum/sesudah kolom `target`
-  const moveColumnTo = (from: string, target: string, side: DropSide) => {
-    if (from === target) return;
+  const moveColumn = (from: string, to: string) => {
+    if (from === to) return;
 
-    const keys = orderedColumns.map((c) => c.key).filter((k) => k !== from);
-    const ti = keys.indexOf(target);
-    if (ti < 0) return;
+    const keys = orderedColumns.map((c) => c.key);
+    const fi = keys.indexOf(from);
+    const ti = keys.indexOf(to);
+    if (fi < 0 || ti < 0) return;
 
-    keys.splice(side === "before" ? ti : ti + 1, 0, from);
+    keys.splice(fi, 1);
+    keys.splice(ti, 0, from);
 
     setColOrder(keys);
     onColumnOrderChange?.(keys);
-  };
-
-  // Drag kolom ala DevExtreme: ghost header ikut kursor + garis penanda drop
-  const startColumnDrag = (e: React.PointerEvent, key: string) => {
-    if (!draggableColumns || e.button !== 0) return;
-
-    const startX = e.clientX;
-    const startY = e.clientY;
-    const keys = visibleColumns.map((c) => c.key);
-
-    let active = false;
-    let over: { key: string; side: DropSide } | null = null;
-
-    // Cari kolom di bawah kursor + sisi (kiri/kanan) + posisi garis
-    const locate = (x: number) => {
-      const cells = keys
-        .map((k) => ({ k, el: thRefs.current.get(k) }))
-        .filter((c): c is { k: string; el: HTMLTableCellElement } => !!c.el);
-
-      if (cells.length === 0) return { target: null, line: null };
-
-      const rects = cells.map((c) => ({
-        k: c.k,
-        r: c.el.getBoundingClientRect(),
-      }));
-
-      let hit = rects.find(({ r }) => x >= r.left && x <= r.right);
-
-      // kursor di luar tabel: tempel ke ujung kiri / kanan
-      if (!hit) hit = x < rects[0].r.left ? rects[0] : rects[rects.length - 1];
-
-      const side: DropSide =
-        x < hit.r.left + hit.r.width / 2 ? "before" : "after";
-
-      return {
-        target: { key: hit.k, side },
-        line: {
-          x: side === "before" ? hit.r.left : hit.r.right,
-          top: hit.r.top,
-          height: hit.r.height,
-        },
-      };
-    };
-
-    const onMove = (ev: PointerEvent) => {
-      if (!active) {
-        // ambang 5px supaya klik biasa (sort) tidak dianggap drag
-        if (Math.hypot(ev.clientX - startX, ev.clientY - startY) < 5) return;
-
-        active = true;
-        document.body.style.userSelect = "none";
-        document.body.style.cursor = "grabbing";
-      }
-
-      const { target, line } = locate(ev.clientX);
-      over = target;
-
-      setDrag({ key, x: ev.clientX, y: ev.clientY, over: target, line });
-    };
-
-    const onUp = () => {
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerup", onUp);
-      window.removeEventListener("pointercancel", onUp);
-
-      if (!active) return;
-
-      document.body.style.userSelect = "";
-      document.body.style.cursor = "";
-
-      // klik yang menyusul setelah drag jangan memicu sort
-      suppressClickRef.current = true;
-      setTimeout(() => {
-        suppressClickRef.current = false;
-      }, 0);
-
-      if (over && over.key !== key) moveColumnTo(key, over.key, over.side);
-
-      setDrag(null);
-    };
-
-    window.addEventListener("pointermove", onMove);
-    window.addEventListener("pointerup", onUp);
-    window.addEventListener("pointercancel", onUp);
   };
 
   const toggleColumn = (key: string) => {
@@ -858,7 +763,7 @@ export function DataTable<T>({
         });
       }
 
-      // alignment mengikuti kolom di tabel (default: left)
+      // alignment mengikuti table
       ws.eachRow((row: any, rowNumber: number) => {
         row.eachCell({ includeEmpty: true }, (cell: any, colNumber: number) => {
           const align = cols[colNumber - 1]?.align ?? "left";
@@ -866,7 +771,6 @@ export function DataTable<T>({
           cell.alignment = {
             horizontal: align,
             vertical: "middle",
-            // jarak supaya header rata kanan tidak tertutup panah filter Excel
             ...(rowNumber === 1 && align === "right" ? { indent: 1 } : {}),
           };
         });
@@ -1121,13 +1025,18 @@ export function DataTable<T>({
 
                   const sortable = allowSorting && col.sortable !== false;
 
+                  const dropTarget =
+                    draggableColumns &&
+                    dragKey !== null &&
+                    overKey === col.key &&
+                    dragKey !== col.key;
+
                   const thCls = [
                     alignCls[col.align ?? "left"],
-                    sortable && "hover:bg-zars-300",
-                    sortable && !draggableColumns && "cursor-pointer",
-                    draggableColumns && "cursor-grab",
-                    (sortable || draggableColumns) && "select-none",
-                    drag?.key === col.key && "opacity-40",
+                    sortable && "cursor-pointer select-none hover:bg-zars-300",
+                    draggableColumns && !sortable && "cursor-grab select-none",
+                    draggableColumns && dragKey === col.key && "opacity-40",
+                    dropTarget && "shadow-[inset_3px_0_0_#1650b0]",
                   ]
                     .filter(Boolean)
                     .join(" ");
@@ -1135,30 +1044,55 @@ export function DataTable<T>({
                   return (
                     <th
                       key={col.key}
-                      ref={(el) => {
-                        if (el) thRefs.current.set(col.key, el);
-                        else thRefs.current.delete(col.key);
-                      }}
                       style={{ width: col.width }}
                       className={thCls}
                       onClick={
-                        sortable
-                          ? () => {
-                              if (suppressClickRef.current) return;
-                              toggleSort(col.key);
-                            }
-                          : undefined
-                      }
-                      onPointerDown={
-                        draggableColumns
-                          ? (e) => startColumnDrag(e, col.key)
-                          : undefined
+                        sortable ? () => toggleSort(col.key) : undefined
                       }
                       aria-sort={
                         active
                           ? sort!.dir === "asc"
                             ? "ascending"
                             : "descending"
+                          : undefined
+                      }
+                      draggable={draggableColumns}
+                      onDragStart={
+                        draggableColumns
+                          ? (e) => {
+                              setDragKey(col.key);
+                              e.dataTransfer.effectAllowed = "move";
+                              e.dataTransfer.setData("text/plain", col.key);
+                            }
+                          : undefined
+                      }
+                      onDragOver={
+                        draggableColumns
+                          ? (e) => {
+                              if (dragKey && dragKey !== col.key) {
+                                e.preventDefault();
+                                e.dataTransfer.dropEffect = "move";
+                                setOverKey(col.key);
+                              }
+                            }
+                          : undefined
+                      }
+                      onDrop={
+                        draggableColumns
+                          ? (e) => {
+                              e.preventDefault();
+                              if (dragKey) moveColumn(dragKey, col.key);
+                              setDragKey(null);
+                              setOverKey(null);
+                            }
+                          : undefined
+                      }
+                      onDragEnd={
+                        draggableColumns
+                          ? () => {
+                              setDragKey(null);
+                              setOverKey(null);
+                            }
                           : undefined
                       }
                     >
@@ -1364,32 +1298,6 @@ export function DataTable<T>({
           </div>
         )}
       </div>
-
-      {/* Drag kolom: ghost header + garis penanda drop */}
-      {drag && (
-        <>
-          <div
-            className="pointer-events-none fixed z-50 flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-1 text-[11px] font-semibold text-slate-800 shadow-lg"
-            style={{ left: drag.x + 12, top: drag.y + 12 }}
-          >
-            <GripVertical size={12} className="text-slate-500" />
-            {colTitle(
-              orderedColumns.find((c) => c.key === drag.key) ?? columns[0]
-            )}
-          </div>
-
-          {drag.line && drag.over && drag.over.key !== drag.key && (
-            <div
-              className="pointer-events-none fixed z-40 w-0.5 bg-[#1650b0]"
-              style={{
-                left: drag.line.x - 1,
-                top: drag.line.top,
-                height: drag.line.height,
-              }}
-            />
-          )}
-        </>
-      )}
     </>
   );
 }
