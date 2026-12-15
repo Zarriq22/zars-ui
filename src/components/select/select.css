@@ -1,0 +1,202 @@
+.ui-select {
+  position: relative;
+  width: 100%;
+  font-family: var(--ui-font);
+  color: var(--ui-text);
+}
+
+.ui-select__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border-strong);
+  border-radius: var(--ui-radius);
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+.ui-select__control:focus-within,
+.ui-select.is-open .ui-select__control {
+  border-color: var(--ui-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-focus) 20%, transparent);
+}
+
+.ui-select.is-invalid .ui-select__control {
+  border-color: var(--ui-danger);
+}
+.ui-select.is-invalid .ui-select__control:focus-within,
+.ui-select.is-invalid.is-open .ui-select__control {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-danger) 20%, transparent);
+}
+
+.ui-select.is-disabled .ui-select__control {
+  background: var(--ui-surface-muted);
+  opacity: 0.7;
+}
+
+.ui-select__trigger {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 100%;
+  padding: 0 10px;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ui-select__trigger:disabled {
+  cursor: not-allowed;
+}
+
+.ui-select__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ui-select__value.is-placeholder {
+  color: var(--ui-text-muted);
+}
+.ui-select.has-clear .ui-select__value {
+  padding-right: 22px;
+}
+
+.ui-select__chevron {
+  flex: none;
+  color: var(--ui-text-muted);
+  transition: transform 0.12s;
+}
+.ui-select.is-open .ui-select__chevron {
+  transform: rotate(180deg);
+}
+
+.ui-select__clear {
+  position: absolute;
+  top: 50%;
+  right: 30px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ui-text-muted);
+  cursor: pointer;
+}
+.ui-select__clear:hover {
+  background: var(--ui-surface-muted);
+  color: var(--ui-text);
+}
+.ui-select__clear:focus-visible {
+  outline: 2px solid var(--ui-focus);
+}
+
+/* input tak terlihat: untuk submit form dan validasi required */
+.ui-select__native {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ukuran */
+.ui-select--sm .ui-select__control {
+  height: var(--ui-control-h-sm);
+  font-size: 12px;
+}
+.ui-select--md .ui-select__control {
+  height: var(--ui-control-h-md);
+  font-size: 13px;
+}
+.ui-select--lg .ui-select__control {
+  height: var(--ui-control-h-lg);
+  font-size: 14px;
+}
+
+/* daftar */
+.ui-select__popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-shadow-lg);
+  font-size: 13px;
+}
+.ui-select__popover.is-up {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+
+.ui-select__search {
+  padding: 6px;
+  border-bottom: 1px solid var(--ui-border);
+}
+.ui-select__search-input {
+  width: 100%;
+  height: var(--ui-control-h-sm);
+  padding: 0 8px;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border-strong);
+  border-radius: calc(var(--ui-radius) - 2px);
+  outline: 0;
+  font: inherit;
+  color: inherit;
+}
+.ui-select__search-input:focus {
+  border-color: var(--ui-focus);
+}
+
+.ui-select__list {
+  max-height: 220px;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.ui-select__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: calc(var(--ui-radius) - 2px);
+  cursor: pointer;
+}
+.ui-select__option[data-active="true"] {
+  background: var(--ui-surface-muted);
+}
+.ui-select__option.is-selected {
+  font-weight: 600;
+  color: var(--ui-accent);
+}
+.ui-select__option.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ui-select__empty {
+  padding: 10px 8px;
+  color: var(--ui-text-muted);
+  text-align: center;
+}
